@@ -11,7 +11,7 @@ class RainbowScreen : public Drawable
         void draw(RenderTarget& target, RenderStates states) const override;
         void update();
     private:
-         VertexArray m_va;
+        VertexArray m_va;
         Vector2i pixel_size;
 };
 
@@ -50,8 +50,8 @@ void RainbowScreen::draw(RenderTarget& target, RenderStates states) const
 
 int main()
 {
-    int pixelWidth = VideoMode:getDesktopMode().width;
-    int pixelHeight = VideoMode:getDesktopMode().height;
+    int pixelWidth = VideoMode::getDesktopMode().width;
+    int pixelHeight = VideoMode::getDesktopMode().height;
     VideoMode vm(pixelWidth, pixelHeight);
     RenderWindow window(vm, "Rainvow Screen", Style::Default);
 
