@@ -1,5 +1,6 @@
 #include "ComplexPlane.h"
 #include <complex>
+#include <cmath>
 
 ComplexPlane::ComplexPlane(int pixelWidth, int pixelHeight)
 {
@@ -40,11 +41,29 @@ void ComplexPlane::updateRender()
 
 void ComplexPlane::zoomIn()
 {
+	m_zoomCount++;
+	double x, y;
 
+	x = BASE_WIDTH * pow(BASE_ZOOM, m_zoomCount);
+	y = BASE_HEIGHT * m_aspectRatio * pow(BASE_ZOOM, m_zoomCount);
+
+	m_plane_size = {x,y};
+
+	m_State = State::CALCULATING;
+	
+	
 }
 void ComplexPlane::zoomOut()
 {
+	m_zoomCount--;
+	double x, y;
 
+	x = BASE_WIDTH * pow(BASE_ZOOM, m_zoomCount);
+	y = BASE_HEIGHT * m_aspectRatio * pow(BASE_ZOOM, m_zoomCount);
+
+	m_plane_size = {x,y};
+
+	m_State = State::CALCULATING;
 }
 
 void ComplexPlane::setCenter(Vector2i mousePixel)
@@ -62,7 +81,15 @@ void ComplexPlane::setMouseLocation(Vector2i mousePixel)
 
 void ComplexPlane::loadText(Text& text)
 {
+	stringstream cc;
 
+	cc << fixed << setprecision(4);
+
+	cc << "Mandelbrot Set" << endl;
+	cc << "Center: (" << m_plane_center.x << ", " << m_plane_center.y << ")" << endl;
+	cc << "Cursor: (" << m_mouseLocation.x << ", " << m_mouseLocation.y << ")" << endl;
+	cc << "Left-Click to Zoom in" << endl;
+	cc << "Right-Click to Zoom out";
 }
 
 Vector2f ComplexPlane::mapPixelToCoords(Vector2i mousePixel)
