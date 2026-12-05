@@ -1,6 +1,4 @@
 #include "ComplexPlane.h"
-using namespace sf;
-using namespace std;
 
 int main()
 {
@@ -10,9 +8,10 @@ int main()
 	VideoMode vm(pixelWidth, pixelHeight);
 	RenderWindow window(vm, "Mandelbrot Set", Style::Default);
 
-	//ComplexPlane plane(pixelWidth, pixelHeight);
+	ComplexPlane plane(pixelWidth, pixelHeight);
 
-	// Load the font
+
+	 //Load the font
 	Font font;
 	font.loadFromFile("fonts/ARIALBD.ttf");
 
@@ -42,12 +41,12 @@ int main()
                 if (event.mouseButton.button == sf::Mouse::Right)
                 {
                     //zoomOut();
-                    //plane.setCenter(event.mouseButton.x, event.mouseButton.y);
+                    plane.setCenter({ event.mouseButton.x, event.mouseButton.y });
                 }
                 else if (event.mouseButton.button == sf::Mouse::Left)
                 {
                     //zoomIn();
-                    //plane.setCenter(event.mouseButton.x, event.mouseButton.y);
+                    plane.setCenter({ event.mouseButton.x, event.mouseButton.y });
                     cout << "Mouse button pressed" << endl;
                     cout << "x: " << event.mouseButton.x << endl;
                     cout << "y: " << event.mouseButton.y << endl;
@@ -57,21 +56,21 @@ int main()
             }
             if(event.type == sf::Event::MouseMoved)
             {
-                //plane.setMouseLocation(event.mouseButton.x, event.mouseButton.y);
+                plane.setMouseLocation({ event.mouseButton.x, event.mouseButton.y });
             }
         }
 
         //update
         if (update)
         {
-            //plane.updateRender();
+            plane.updateRender();
             //plane.loadText();
             update = false;
         }
 
         //draw
         window.clear();
-        //window.draw(plane);
+        window.draw(plane);
         window.draw(text);
         window.display();
     }
