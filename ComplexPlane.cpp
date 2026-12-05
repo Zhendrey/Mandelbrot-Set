@@ -130,12 +130,12 @@ size_t ComplexPlane::countIterations(Vector2f coord)
 	//while (abs(z) < 2.0 && i < 64)
 	{
 		z = z * z + c;
-		cout << "z_" << i << "= " << z << endl;
-		cout << "|z| = " << abs(c) << endl;
+		//cout << "z_" << i << "= " << z << endl;
+		//cout << "|z| = " << abs(c) << endl;
 		i++;
 	}
-	if (i == 64) cout << c << " converges!" << endl;
-	else cout << c << " escapes after " << i << " iterations" << endl;
+	//if (i == 64) cout << c << " converges!" << endl;
+	//else cout << c << " escapes after " << i << " iterations" << endl;
 	return i;
 }
 
