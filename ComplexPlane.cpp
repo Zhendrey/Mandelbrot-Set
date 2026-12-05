@@ -2,6 +2,8 @@
 #include <complex>
 #include <iomanip>
 #include <cmath>
+#include <sstream>
+#include <iomanip>
 
 ComplexPlane::ComplexPlane(int pixelWidth, int pixelHeight)
 {
