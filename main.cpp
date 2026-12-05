@@ -61,7 +61,7 @@ int main()
             }
             if(event.type == sf::Event::MouseMoved)
             {
-                plane.setMouseLocation({ event.mouseButton.x, event.mouseButton.y });
+                plane.setMouseLocation({ event.mouseMove.x, event.mouseMove.y });
             }
         }
 
