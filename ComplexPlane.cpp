@@ -1,5 +1,6 @@
 #include "ComplexPlane.h"
 #include <complex>
+#include <iomanip>
 #include <cmath>
 
 ComplexPlane::ComplexPlane(int pixelWidth, int pixelHeight)
@@ -42,28 +43,28 @@ void ComplexPlane::updateRender()
 void ComplexPlane::zoomIn()
 {
 	m_zoomCount++;
-	double x, y;
+	float x, y;
 
 	x = BASE_WIDTH * pow(BASE_ZOOM, m_zoomCount);
 	y = BASE_HEIGHT * m_aspectRatio * pow(BASE_ZOOM, m_zoomCount);
 
-	m_plane_size = {x,y};
+	m_plane_size = {float(x), float(y)};
 
-	m_State = State::CALCULATING;
+	m_state = State::CALCULATING;
 	
 	
 }
 void ComplexPlane::zoomOut()
 {
 	m_zoomCount--;
-	double x, y;
+	float x, y;
 
 	x = BASE_WIDTH * pow(BASE_ZOOM, m_zoomCount);
 	y = BASE_HEIGHT * m_aspectRatio * pow(BASE_ZOOM, m_zoomCount);
 
-	m_plane_size = {x,y};
+	m_plane_size = {float(x),float(y)};
 
-	m_State = State::CALCULATING;
+	m_state = State::CALCULATING;
 }
 
 void ComplexPlane::setCenter(Vector2i mousePixel)
@@ -121,7 +122,8 @@ size_t ComplexPlane::countIterations(Vector2f coord)
 	int i = 0;
 	complex<double> c = { coord.x, coord.y };
 	complex<double> z = c;
-	while (abs(z) < 2.0 && i < 64)
+	while((z.real() * z.real() + z.imag() * z.imag()) < 4.0 && i < 64)
+	//while (abs(z) < 2.0 && i < 64)
 	{
 		z = z * z + c;
 		cout << "z_" << i << "= " << z << endl;
