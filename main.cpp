@@ -1,4 +1,5 @@
 #include "ComplexPlane.h"
+#include <filesystem>
 
 int main()
 {
@@ -13,7 +14,9 @@ int main()
 
 	 //Load the font
 	Font font;
-	font.loadFromFile("fonts/ARIALBD.ttf");
+	font.loadFromFile("fonts/arialbd.ttf");
+
+    cout << "Working dir: " << filesystem::current_path() << endl;
 
 	Text text;
 	text.setFont(font);
