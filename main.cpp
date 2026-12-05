@@ -44,12 +44,13 @@ int main()
             {
                 if (event.mouseButton.button == sf::Mouse::Right)
                 {
-                    //zoomOut();
+                    plane.zoomOut();
                     plane.setCenter({ event.mouseButton.x, event.mouseButton.y });
+					update = true;
                 }
                 else if (event.mouseButton.button == sf::Mouse::Left)
                 {
-                    //zoomIn();
+                    plane.zoomIn();
                     plane.setCenter({ event.mouseButton.x, event.mouseButton.y });
                     cout << "Mouse button pressed" << endl;
                     cout << "x: " << event.mouseButton.x << endl;
