@@ -93,6 +93,8 @@ void ComplexPlane::loadText(Text& text)
 	cc << "Cursor: (" << m_mouseLocation.x << ", " << m_mouseLocation.y << ")" << endl;
 	cc << "Left-Click to Zoom in" << endl;
 	cc << "Right-Click to Zoom out";
+
+	text.setString(cc.str());
 }
 
 Vector2f ComplexPlane::mapPixelToCoords(Vector2i mousePixel)
