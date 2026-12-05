@@ -19,6 +19,7 @@ int main()
 	text.setFont(font);
 	text.setString("Mandelbrot Set");
 	text.setCharacterSize(22);
+	text.setFillColor(Color::White);
 
     bool update = true; //update initially, then only when they click the mouse
 
@@ -67,6 +68,7 @@ int main()
             //plane.loadText();
             update = false;
         }
+		plane.loadText(text);
 
         //draw
         window.clear();
